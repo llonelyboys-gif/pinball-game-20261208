@@ -315,7 +315,7 @@ function drawBall(ctx, ball, time) {
   ctx.stroke();
 }
 
-function drawPlunger(ctx, pull, ballParked) {
+function drawPlunger(ctx, pull) {
   const x = PLUNGER.x;
   // The spring: coils that compress as the player pulls back.
   const top = 830;
@@ -342,12 +342,8 @@ function drawPlunger(ctx, pull, ballParked) {
   ctx.beginPath();
   ctx.arc(x, handleY, 12, 0, Math.PI * 2);
   ctx.stroke();
-  if (ballParked) {
-    ctx.fillStyle = '#e2e8f0';
-    ctx.font = 'bold 12px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('HOLD SPACE — RELEASE TO LAUNCH', x - 130, 922);
-  }
+  // (How to launch is written in the side panel and on the title screen,
+  // so no text is painted here: it used to collide with the DRAIN label.)
 }
 
 function drawDrain(ctx) {
@@ -384,7 +380,7 @@ export function drawTable(ctx, game, time) {
   }
   for (const sling of game.slingshots) drawSlingshot(ctx, sling);
   drawDrain(ctx);
-  drawPlunger(ctx, game.plungerPull, game.ballParked);
+  drawPlunger(ctx, game.plungerPull);
   drawFlipper(ctx, game.flipperLeft);
   drawFlipper(ctx, game.flipperRight);
   for (const ball of game.balls) {
